@@ -1,0 +1,138 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Palette STRUCTURA : fond noir, or premium, texte clair */
+    --background: 210 15% 4%;            /* Noir profond */
+    --foreground: 45 85% 72%;            /* Or lumineux pour les éléments principaux */
+
+    --card: 210 20% 6%;
+    --card-foreground: 45 85% 72%;
+
+    --popover: 210 20% 6%;
+    --popover-foreground: 45 85% 72%;
+
+    --primary: 45 85% 60%;               /* Or légèrement plus sombre */
+    --primary-foreground: 0 0% 5%;       /* Noir quasi pur sur bouton or */
+
+    --secondary: 210 10% 12%;            /* Gris anthracite */
+    --secondary-foreground: 45 60% 70%;
+
+    --muted: 210 12% 18%;                /* Gris foncé */
+    --muted-foreground: 45 30% 70%;      /* Or/gris doux pour textes secondaires */
+
+    --accent: 45 85% 60%;                /* Or */
+    --accent-foreground: 0 0% 5%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 210 15% 22%;
+    --input: 210 15% 22%;
+    --ring: 45 85% 60%;
+
+    --radius: 0rem;
+
+    --gold: 45 85% 60%;
+    --gold-light: 45 90% 72%;
+    --gold-dark: 40 80% 45%;
+    --charcoal: 210 15% 4%;
+    --charcoal-light: 210 12% 12%;
+    --cream: 45 15% 92%;                 /* Blanc très léger tirant vers l’or */
+    --cream-dark: 45 18% 75%;
+
+    --font-display: 'Bodoni Moda', 'Cormorant Garamond', serif;
+    --font-body: 'DM Sans', sans-serif;
+
+    --sidebar-background: 210 20% 6%;
+    --sidebar-foreground: 45 85% 72%;
+    --sidebar-primary: 45 85% 60%;
+    --sidebar-primary-foreground: 0 0% 5%;
+    --sidebar-accent: 210 12% 14%;
+    --sidebar-accent-foreground: 45 85% 72%;
+    --sidebar-border: 210 15% 22%;
+    --sidebar-ring: 45 85% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+
+  ::selection {
+    background: hsl(24 70% 50% / 0.2);
+    color: hsl(30 15% 8%);
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+  .font-body {
+    font-family: var(--font-body);
+  }
+  .text-gold-gradient {
+    background: linear-gradient(135deg, hsl(24 70% 50%), hsl(20 60% 35%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .bg-gold-gradient {
+    background: linear-gradient(135deg, hsl(24 70% 50%), hsl(20 60% 35%));
+  }
+  .text-stroke {
+    -webkit-text-stroke: 1.5px hsl(30 15% 8%);
+    -webkit-text-fill-color: transparent;
+  }
+  .text-stroke-light {
+    -webkit-text-stroke: 1px hsl(30 6% 45%);
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+/* Effet coup de pinceau pour les échantillons de couleur
+   (forme ronde + légère texture lumineuse) */
+.brush-swatch {
+  position: relative;
+  border-radius: 999px;
+}
+
+/* Plus de pseudo-éléments : couleur pleine, sans voile */
+
+/* Horizontal rule as art element */
+.art-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, hsl(30 15% 8% / 0.15), transparent);
+}
+
+/* Custom scrollbar - minimal */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(30 8% 70%);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(30 8% 50%);
+}
